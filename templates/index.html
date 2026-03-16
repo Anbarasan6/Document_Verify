@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}DocVerify - Smart College Application Verification{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">AI-POWERED VERIFICATION</div>
+        <h1 class="hero-title">
+            Smart <span class="accent">Document</span><br>
+            Verification System
+        </h1>
+        <p class="hero-subtitle">
+            Automated OCR-powered document scanning and verification for college applications.
+            Submit your documents and get instant verification results.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('apply') }}" class="btn btn-primary btn-lg">
+                <span class="btn-icon">&#9997;</span>
+                Apply Now
+            </a>
+            <a href="{{ url_for('admin_login') }}" class="btn btn-outline btn-lg">
+                <span class="btn-icon">&#128274;</span>
+                Admin Panel
+            </a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="doc-scanner">
+            <div class="scanner-frame">
+                <div class="scanner-beam"></div>
+                <div class="doc-preview">
+                    <div class="doc-line"></div>
+                    <div class="doc-line short"></div>
+                    <div class="doc-line"></div>
+                    <div class="doc-line medium"></div>
+                    <div class="doc-line short"></div>
+                    <div class="doc-line"></div>
+                    <div class="doc-line medium"></div>
+                    <div class="doc-check">&#10003;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2 class="section-title">How It Works</h2>
+    <div class="features-grid">
+        <div class="feature-card" data-step="01">
+            <div class="feature-icon">&#128221;</div>
+            <h3>Fill Application</h3>
+            <p>Complete the online form with your personal and academic details</p>
+        </div>
+        <div class="feature-card" data-step="02">
+            <div class="feature-icon">&#128196;</div>
+            <h3>Upload Documents</h3>
+            <p>Upload marksheets, Aadhaar card, certificates, and passport photo</p>
+        </div>
+        <div class="feature-card" data-step="03">
+            <div class="feature-icon">&#128270;</div>
+            <h3>OCR Scanning</h3>
+            <p>AI-powered engine extracts text from your documents automatically</p>
+        </div>
+        <div class="feature-card" data-step="04">
+            <div class="feature-icon">&#9989;</div>
+            <h3>Verification</h3>
+            <p>System cross-checks document data against your application details</p>
+        </div>
+    </div>
+</section>
+
+<section class="tech-section">
+    <h2 class="section-title">Technology Stack</h2>
+    <div class="tech-grid">
+        <div class="tech-item">
+            <span class="tech-label">Backend</span>
+            <span class="tech-name">Python / Flask</span>
+        </div>
+        <div class="tech-item">
+            <span class="tech-label">OCR Engine</span>
+            <span class="tech-name">PyMuPDF + Tesseract</span>
+        </div>
+        <div class="tech-item">
+            <span class="tech-label">Frontend</span>
+            <span class="tech-name">HTML / CSS / JS</span>
+        </div>
+        <div class="tech-item">
+            <span class="tech-label">Database</span>
+            <span class="tech-name">SQLite</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

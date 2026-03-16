@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - DocVerify{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="dashboard-header">
+        <div class="dash-title-row">
+            <h1 class="dash-title">Admin Dashboard</h1>
+            <div class="dash-actions">
+                <a href="{{ url_for('admin_reports') }}" class="btn btn-primary btn-sm" style="margin-right: 10px;">📋 Admission Reports</a>
+                <span class="admin-badge">&#128100; {{ session.get('admin_username', 'Admin') }}</span>
+                <a href="{{ url_for('admin_logout') }}" class="btn btn-outline btn-sm">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-total">
+            <div class="stat-icon">&#128203;</div>
+            <div class="stat-info">
+                <span class="stat-number" data-target="{{ stats.total }}">{{ stats.total }}</span>
+                <span class="stat-label">Total Applications</span>
+            </div>
+        </div>
+        <div class="stat-card stat-verified">
+            <div class="stat-icon">&#9989;</div>
+            <div class="stat-info">
+                <span class="stat-number" data-target="{{ stats.verified }}">{{ stats.verified }}</span>
+                <span class="stat-label">Verified</span>
+            </div>
+        </div>
+        <div class="stat-card stat-pending">
+            <div class="stat-icon">&#8987;</div>
+            <div class="stat-info">
+                <span class="stat-number" data-target="{{ stats.pending }}">{{ stats.pending }}</span>
+                <span class="stat-label">Pending</span>
+            </div>
+        </div>
+        <div class="stat-card stat-mismatch">
+            <div class="stat-icon">&#9888;</div>
+            <div class="stat-info">
+                <span class="stat-number" data-target="{{ stats.mismatched }}">{{ stats.mismatched }}</span>
+                <span class="stat-label">Mismatched</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+        <div class="chart-card">
+            <h3 class="chart-title">Verification Status Distribution</h3>
+            <div class="donut-chart" id="statusChart">
+                <div class="donut-center">
+                    <span class="donut-total">{{ stats.total }}</span>
+                    <span class="donut-label">Total</span>
+                </div>
+            </div>
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <span class="legend-dot verified"></span> Verified ({{ stats.verified }})
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot pending"></span> Pending ({{ stats.pending }})
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot mismatch"></span> Mismatch ({{ stats.mismatched }})
+                </div>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h3 class="chart-title">Community-wise Distribution</h3>
+            <div class="bar-chart">
+                {% for community, count in stats.community_stats.items() %}
+                <div class="bar-row">
+                    <span class="bar-label">{{ community }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: {{ (count / stats.total * 100) if stats.total > 0 else 0 }}%"></div>
+                    </div>
+                    <span class="bar-value">{{ count }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications Table -->
+    <div class="table-card">
+        <div class="table-header">
+            <h3 class="table-title">All Applications</h3>
+            <div class="table-filters">
+                <input type="text" id="searchInput" placeholder="Search applications..." class="search-input">
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="Verified">Verified</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Mismatch">Mismatch</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table" id="applicationsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Community</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr class="table-row" data-status="{{ app.verification_status }}">
+                        <td class="td-id">#{{ app.id }}</td>
+                        <td class="td-name">{{ app.full_name }}</td>
+                        <td class="td-email">{{ app.email }}</td>
+                        <td>{{ app.course_applied }}</td>
+                        <td><span class="community-tag">{{ app.community }}</span></td>
+                        <td>
+                            <span class="status-pill {% if app.verification_status == 'Verified' %}pill-verified{% elif 'Mismatch' in app.verification_status %}pill-mismatch{% elif app.verification_status == 'Rejected' %}pill-rejected{% else %}pill-pending{% endif %}">
+                                {{ app.verification_status }}
+                            </span>
+                        </td>
+                        <td class="td-date">{{ app.submitted_at.strftime('%Y-%m-%d') if app.submitted_at else 'N/A' }}</td>
+                        <td>
+                            <a href="{{ url_for('admin_view_application', application_id=app.id) }}" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% if not applications %}
+                    <tr>
+                        <td colspan="8" class="empty-table">No applications submitted yet.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

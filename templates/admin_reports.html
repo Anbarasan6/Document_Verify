@@ -1,0 +1,671 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --li-navy: #0A1628;
+        --li-blue: #0A66C2;
+        --li-blue-dark: #004182;
+        --li-blue-light: #EAF0F8;
+        --li-sky: #D0E8FF;
+        --li-white: #FFFFFF;
+        --li-surface: #F3F6FB;
+        --li-card: #FFFFFF;
+        --li-border: #D8E2EF;
+        --li-muted: #56687A;
+        --li-text: #0A1628;
+        --li-text-2: #38495A;
+        --li-badge-bg: #E8F1FB;
+        --li-badge-txt: #004182;
+        --li-green: #057642;
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+        --shadow-sm: 0 1px 4px rgba(10, 22, 40, 0.07);
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .li-page {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--li-surface);
+        min-height: 100vh;
+        color: var(--li-text);
+    }
+
+    /* ── NAVBAR ── */
+    .li-navbar {
+        background: var(--li-blue);
+        padding: 0 2.5rem;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .li-nav-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .li-nav-logo {
+        background: #fff;
+        border-radius: 5px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .li-nav-logo svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--li-blue);
+    }
+
+    .li-nav-brand {
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .li-nav-divider {
+        width: 1px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .li-nav-section {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 13px;
+    }
+
+    .li-nav-right a {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        border-radius: 20px;
+        padding: 6px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.18s;
+    }
+
+    .li-nav-right a:hover {
+        background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ── LAYOUT ── */
+    .li-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* ── HERO ── */
+    .li-hero {
+        background: linear-gradient(135deg, var(--li-navy) 0%, var(--li-blue-dark) 55%, var(--li-blue) 100%);
+        border-radius: var(--radius-lg);
+        padding: 2.4rem 2.8rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        animation: fadeSlideDown 0.45s ease both;
+    }
+
+    @keyframes fadeSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .li-hero-text h1 {
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.35rem;
+    }
+
+    .li-hero-text p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.62);
+    }
+
+    .li-hero-icon {
+        width: 62px;
+        height: 62px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .li-hero-icon svg {
+        width: 32px;
+        height: 32px;
+        fill: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ── CARD ── */
+    .li-card {
+        background: var(--li-card);
+        border: 1px solid var(--li-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        animation: fadeUp 0.42s ease both;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .li-card-body {
+        padding: 1.8rem 2rem;
+    }
+
+    .li-selector-card {
+        margin-bottom: 2rem;
+        animation-delay: 0.07s;
+    }
+
+    /* ── FORM ── */
+    .li-selector-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--li-muted);
+        margin-bottom: 0.55rem;
+        display: block;
+    }
+
+    .li-input-group {
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--li-border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--li-white);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .li-input-group:focus-within {
+        border-color: var(--li-blue);
+        box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.11);
+    }
+
+    .li-input-icon {
+        padding: 0 14px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        background: var(--li-badge-bg);
+        border-right: 1px solid var(--li-border);
+        flex-shrink: 0;
+    }
+
+    .li-input-icon svg {
+        width: 17px;
+        height: 17px;
+        fill: var(--li-blue);
+    }
+
+    .li-select {
+        border: none;
+        outline: none;
+        height: 48px;
+        padding: 0 40px 0 16px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--li-text);
+        background: transparent;
+        flex: 1;
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2356687A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+    }
+
+    .li-form-row {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-end;
+    }
+
+    .li-form-col {
+        flex: 1;
+    }
+
+    .li-pdf-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--li-green);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-md);
+        padding: 0 24px;
+        height: 48px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(5, 118, 66, 0.2);
+        transition: background 0.18s, transform 0.15s;
+    }
+
+    .li-pdf-btn:hover {
+        background: #045c33;
+        transform: translateY(-1px);
+        color: #fff;
+    }
+
+    .li-pdf-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: #fff;
+    }
+
+    /* ── ALERT ── */
+    .li-alert {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: #FFF8E1;
+        border: 1px solid #FFE082;
+        border-radius: var(--radius-md);
+        padding: 11px 15px;
+        font-size: 13px;
+        color: #6B4F00;
+        margin-top: 1rem;
+    }
+
+    .li-alert svg {
+        width: 15px;
+        height: 15px;
+        fill: #F9A825;
+        flex-shrink: 0;
+    }
+
+    /* ── SECTION HEADING ── */
+    .li-section-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.4rem;
+        animation: fadeUp 0.42s ease 0.1s both;
+    }
+
+    .li-section-head h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--li-navy);
+    }
+
+    .li-section-head-line {
+        flex: 1;
+        height: 1px;
+        background: var(--li-border);
+    }
+
+    /* ── CATEGORY CARD ── */
+    .li-cat-card {
+        margin-bottom: 1.4rem;
+        animation-delay: calc(var(--i, 0) * 0.07s);
+    }
+
+    .li-cat-header {
+        background: var(--li-navy);
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .li-cat-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--li-sky);
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .li-cat-header h5 {
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .li-cat-count {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.75);
+        border-radius: 20px;
+        padding: 2px 11px;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    /* ── TABLE ── */
+    .li-table-wrap {
+        overflow-x: auto;
+    }
+
+    .li-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+    .li-table thead th {
+        background: var(--li-badge-bg);
+        color: var(--li-blue-dark);
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 10px 18px;
+        border-bottom: 1px solid var(--li-border);
+        white-space: nowrap;
+    }
+
+    .li-table tbody tr {
+        border-bottom: 1px solid #EEF2F7;
+        transition: background 0.13s;
+    }
+
+    .li-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .li-table tbody tr:hover {
+        background: var(--li-badge-bg);
+    }
+
+    .li-table td {
+        padding: 13px 18px;
+        color: var(--li-text-2);
+        vertical-align: middle;
+    }
+
+    .li-rank {
+        font-weight: 700;
+        color: var(--li-muted);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .li-app-id {
+        display: inline-block;
+        background: var(--li-badge-bg);
+        color: var(--li-badge-txt);
+        border: 1px solid #C5D9F0;
+        border-radius: var(--radius-sm);
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+    }
+
+    .li-name {
+        font-weight: 500;
+        color: var(--li-navy);
+    }
+
+    .li-cutoff {
+        font-weight: 700;
+        color: var(--li-blue);
+        font-size: 14px;
+        text-align: center;
+    }
+
+    /* ── EMPTY STATE ── */
+    .li-empty {
+        text-align: center;
+        padding: 5rem 2rem;
+        animation: fadeUp 0.4s ease both;
+    }
+
+    .li-empty-icon {
+        width: 58px;
+        height: 58px;
+        background: var(--li-badge-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+    }
+
+    .li-empty-icon svg {
+        width: 26px;
+        height: 26px;
+        fill: var(--li-blue);
+        opacity: 0.45;
+    }
+
+    .li-empty h4 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--li-muted);
+        margin-bottom: 0.3rem;
+    }
+
+    .li-empty p {
+        font-size: 13px;
+        color: #8898A9;
+    }
+</style>
+
+<div class="li-page">
+
+    <!-- NAVBAR -->
+    <nav class="li-navbar">
+        <div class="li-nav-left">
+            <div class="li-nav-logo">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-9 14H7v-7h3v7zm-1.5-8a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM17 17h-3v-3.5c0-.83-.67-1.5-1.5-1.5S11 12.67 11 13.5V17H8v-7h3v1.1A3.48 3.48 0 0113.5 10c1.93 0 3.5 1.57 3.5 3.5V17z" />
+                </svg>
+            </div>
+            <span class="li-nav-brand">Admission Portal</span>
+            <div class="li-nav-divider"></div>
+            <span class="li-nav-section">Reports</span>
+        </div>
+        <div class="li-nav-right">
+            <a href="{{ url_for('admin_dashboard') }}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                </svg>
+                Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="li-container">
+
+        <!-- HERO HEADER -->
+        <div class="li-hero">
+            <div class="li-hero-text">
+                <h1>Admission Reports Portal</h1>
+                <p>Generate, view, and download official TN Category reservation reports.</p>
+            </div>
+            <div class="li-hero-icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- COURSE SELECTOR CARD -->
+        <div class="li-card li-selector-card">
+            <div class="li-card-body">
+                <form method="GET" action="{{ url_for('admin_reports') }}">
+                    <div class="li-form-row">
+                        <div class="li-form-col">
+                            <label class="li-selector-label" for="course_name">Select target course</label>
+                            <div class="li-input-group">
+                                <div class="li-input-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.08L4.38 10.6 12 6.27l7.62 4.33L12 15.08zM5 13.18v4l7 3.82 7-3.82v-4L12 17l-7-3.82z" />
+                                    </svg>
+                                </div>
+                                <select class="li-select" id="course_name" name="course_name"
+                                    onchange="this.form.submit()" required>
+                                    <option value="" selected disabled>-- Choose a course to view report details --
+                                    </option>
+                                    {% for c in courses %}
+                                    <option value="{{ c }}" {% if selected_course==c %}selected{% endif %}>{{ c }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        {% if selected_course and categorized_students %}
+                        <a href="{{ url_for('generate_report_pdf', course_name=selected_course) }}" class="li-pdf-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z" />
+                            </svg>
+                            Download PDF
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% if not courses %}
+                    <div class="li-alert">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 2L1 21h22L12 2zm0 3.17L20.32 19H3.68L12 5.17zM11 10h2v4h-2v-4zm0 6h2v2h-2v-2z" />
+                        </svg>
+                        No courses found in the current application database.
+                    </div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
+        <!-- REPORT DATA -->
+        {% if selected_course %}
+        {% if categorized_students %}
+
+        <div class="li-section-head">
+            <h2>Official Report: {{ selected_course }}</h2>
+            <div class="li-section-head-line"></div>
+        </div>
+
+        {% set has_students = namespace(value=false) %}
+
+        {% for cat in tn_categories %}
+        {% if categorized_students[cat]|length > 0 %}
+        {% set has_students.value = true %}
+
+        <div class="li-card li-cat-card" style="--i: {{ loop.index }}">
+            <div class="li-cat-header">
+                <div class="li-cat-dot"></div>
+                <h5>{{ cat }} Category Reservation</h5>
+                <span class="li-cat-count">{{ categorized_students[cat]|length }} students</span>
+            </div>
+            <div class="li-table-wrap">
+                <table class="li-table">
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:center;">Rank</th>
+                            <th style="width:22%;">Application No.</th>
+                            <th style="width:46%;">Student Name</th>
+                            <th style="width:22%; text-align:center;">Cutoff Mark</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in categorized_students[cat] %}
+                        <tr>
+                            <td class="li-rank">{{ loop.index }}</td>
+                            <td><center><span class="li-app-id">{{ s.application_id }}</span></center></td>
+                            <td><center><span class="li-name">{{ s.full_name }}</center></td>
+                            <td class="li-cutoff">{{ "%.2f"|format(s.calculated_cutoff or 0) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+
+        {% if not has_students.value %}
+        <div class="li-empty">
+            <div class="li-empty-icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M20 6h-2.18c.07-.44.18-.88.18-1a3 3 0 00-6 0c0 .12.11.56.18 1H10c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-1a1 1 0 011 1c0 .12-.13.56-.2 1h-1.6c-.07-.44-.2-.88-.2-1a1 1 0 011-1zm6 15H10V8h10v12z" />
+                </svg>
+            </div>
+            <h4>No valid students found for this course.</h4>
+            <p>Try selecting a different course above.</p>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="li-empty">
+            <div class="li-empty-icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0020 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 004 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z" />
+                </svg>
+            </div>
+            <h4>Analyzing data...</h4>
+            <p>Please wait while the report is being generated.</p>
+        </div>
+        {% endif %}
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

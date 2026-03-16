@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}Verification Status - DocVerify{% endblock %}
+
+{% block content %}
+<section class="status-section">
+    <div class="status-container">
+
+        <!-- Status Header -->
+        <div class="status-header">
+            <div
+                class="status-icon-wrap {% if application.verification_status == 'Verified' %}status-verified{% elif 'Mismatch' in application.verification_status %}status-mismatch{% else %}status-pending{% endif %}">
+                {% if application.verification_status == 'Verified' %}
+                <span class="status-icon">&#10003;</span>
+                {% elif 'Mismatch' in application.verification_status %}
+                <span class="status-icon">&#9888;</span>
+                {% else %}
+                <span class="status-icon">&#8987;</span>
+                {% endif %}
+            </div>
+            <h1 class="status-title">Application #{{ application.id }}</h1>
+            <div
+                class="status-badge {% if application.verification_status == 'Verified' %}badge-verified{% elif 'Mismatch' in application.verification_status %}badge-mismatch{% else %}badge-pending{% endif %}">
+                {{ application.verification_status }}
+            </div>
+        </div>
+
+        <!-- Applicant Info -->
+        <div class="info-card">
+            <h2 class="info-title">&#128100; Applicant Details</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value">{{ application.full_name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date of Birth</span>
+                    <span class="info-value">{{ application.date_of_birth }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ application.email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Phone</span>
+                    <span class="info-value">{{ application.phone }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Course Applied</span>
+                    <span class="info-value">{{ application.course_applied }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Community / Caste</span>
+                    <span class="info-value">{{ application.community }} - {{ application.caste }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Aadhaar Number</span>
+                    <span class="info-value">{{ application.aadhaar_number }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Submitted</span>
+                    <span class="info-value">{{ application.submitted_at }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admission Eligibility -->
+        <div class="info-card admission-card">
+            <h2 class="info-title">&#127891; Admission Eligibility (TN Based)</h2>
+            <div class="cutoff-grid">
+                <div class="cutoff-item">
+                    <span class="cutoff-label">Calculated Cut-off</span>
+                    <span class="cutoff-value">{{ "%.2f"|format(application.calculated_cutoff or 0) }}</span>
+                    <span class="cutoff-label">Based on {{ application.course_applied }}</span>
+                </div>
+            </div>
+            <div class="eligibility-list">
+                <span class="info-label">Other Potential Eligible Courses:</span>
+                <div class="tags">
+                    {% if application.eligible_courses %}
+                    {% for course in application.eligible_courses.split(', ') %}
+                    <span class="tag tag-course">{{ course }}</span>
+                    {% endfor %}
+                    {% else %}
+                    <span class="tag tag-none">No courses identified based on subject marks</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- OCR Extracted Marks -->
+        {% if subject_marks %}
+        <div class="info-card ocr-marks-card">
+            <h2 class="info-title">&#128196; Extracted Subjects (OCR)</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Mark</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sm in subject_marks %}
+                        <tr>
+                            <td>{{ sm.subject.title() }}</td>
+                            <td class="mark-val">{{ "%.2f"|format(sm.mark) }} / {{ "%.2f"|format(sm.out_of) }}</td>
+                            <td>
+                                <div class="conf-bar-wrap">
+                                    <div class="conf-bar" style="width: {{ sm.confidence * 100 }}%;"></div>
+                                    <span class="conf-text">{{ (sm.confidence * 100) | int }}%</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Overall Verification Summary -->
+        {% if details %}
+        <div class="info-card verification-results-card">
+            <h2 class="info-title">&#9889; Document Verification Results</h2>
+            <div class="table-container">
+                <table class="data-table verification-table">
+                    <thead>
+                        <tr>
+                            <th>Check</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set check_labels = {
+                        'tenth_name': 'Tenth Name',
+                        'tenth_register_number': 'Tenth Register Number',
+                        'tenth_percentage': 'Tenth Percentage',
+                        'tenth_school': 'Tenth School',
+                        'twelfth_name': 'Twelfth Name',
+                        'twelfth_register_number': 'Twelfth Register Number',
+                        'twelfth_percentage': 'Twelfth Percentage',
+                        'twelfth_school': 'Twelfth School',
+                        'aadhaar_name': 'Aadhaar Name',
+                        'aadhaar_number': 'Aadhaar Number',
+                        'aadhaar_dob': 'Aadhaar Dob',
+                        'community': 'Community',
+                        'caste': 'Caste',
+                        'community_cert_number': 'Community Cert Number'
+                        } %}
+
+                        {% for key in [
+                        'tenth_name', 'tenth_register_number', 'tenth_percentage', 'tenth_school',
+                        'twelfth_name', 'twelfth_register_number', 'twelfth_percentage', 'twelfth_school',
+                        'aadhaar_name', 'aadhaar_number', 'aadhaar_dob',
+                        'community', 'caste', 'community_cert_number'
+                        ] %}
+                        {% if key in details %}
+                        {% set result = details[key] %}
+                        <tr class="v-row {{ result.status }}">
+                            <td class="check-name">{{ check_labels[key] }}</td>
+                            <td class="check-status">
+                                {% if result.status == 'verified' %}
+                                <span class="status-badge-inline verified">&#10003; Verified</span>
+                                {% elif result.status == 'mismatch' %}
+                                <span class="status-badge-inline mismatch">&#10007; Mismatch</span>
+                                {% else %}
+                                <span class="status-badge-inline unverified">&#63; Unverified</span>
+                                {% endif %}
+                            </td>
+                            <td class="check-details">{{ result.reason }}</td>
+                        </tr>
+                        {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ═══ Document-Wise Detailed Analysis ═══ -->
+        {% if doc_ocr_data %}
+        <div class="doc-analysis-header">
+            <h2 class="section-heading">&#128196; Document-Wise Detailed Analysis</h2>
+            <p class="section-subtitle">Extracted text, field values, and keyword matching for each uploaded document
+            </p>
+        </div>
+
+        {% for doc_name, doc_info in doc_ocr_data.items() %}
+        <div class="doc-analysis-card" data-doc="{{ doc_name }}">
+            <!-- Document Title Bar -->
+            <div class="doc-card-header" onclick="toggleDocSection(this)">
+                <div class="doc-card-title">
+                    <span class="doc-icon">
+                        {% if '10th' in doc_name %}&#128218;{% elif '12th' in doc_name %}&#128218;{% elif 'Aadhaar' in
+                        doc_name %}&#127380;{% elif 'Community' in doc_name %}&#128220;{% else %}&#128196;{% endif %}
+                    </span>
+                    <span>{{ doc_name }}</span>
+                    {% set verified_count = doc_info.matched_keywords | selectattr('found') | list | length %}
+                    {% set total_count = doc_info.matched_keywords | length %}
+                    <span
+                        class="doc-match-ratio {% if verified_count == total_count and total_count > 0 %}ratio-perfect{% elif verified_count > 0 %}ratio-partial{% else %}ratio-none{% endif %}">
+                        {{ verified_count }}/{{ total_count }} Matched
+                    </span>
+                </div>
+                <span class="doc-toggle-icon">&#9660;</span>
+            </div>
+
+            <div class="doc-card-body">
+                <!-- Two Column Layout: Fields vs Extracted Text -->
+                <div class="doc-analysis-grid">
+                    <!-- Left: Field Values Checked -->
+                    <div class="doc-fields-panel">
+                        <h3 class="panel-title">&#128203; Form Field Values</h3>
+                        <div class="field-list">
+                            {% for field_name, field_val in doc_info.fields_checked.items() %}
+                            <div class="field-row">
+                                <span class="field-key">{{ field_name }}</span>
+                                <span class="field-val">{{ field_val }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Right: Extracted Text -->
+                    <div class="doc-text-panel">
+                        <h3 class="panel-title">&#128270; Extracted Text (OCR)</h3>
+                        <div class="extracted-text-box" id="ocr-{{ loop.index }}">
+                            <pre
+                                class="ocr-text">{{ doc_info.extracted_text if doc_info.extracted_text else '(No text could be extracted from this document)' }}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyword Match Table -->
+                <div class="keyword-match-section">
+                    <h3 class="panel-title">&#127919; Keyword Match Results</h3>
+                    <div class="keyword-table-wrap">
+                        <table class="keyword-table">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Value Searched</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for kw in doc_info.matched_keywords %}
+                                <tr class="{% if kw.found %}kw-found{% else %}kw-notfound{% endif %}">
+                                    <td>{{ kw.field }}</td>
+                                    <td><code class="kw-value">{{ kw.value }}</code></td>
+                                    <td>
+                                        {% if kw.found %}
+                                        <span class="kw-badge kw-badge-found">&#10003; Found</span>
+                                        {% else %}
+                                        <span class="kw-badge kw-badge-missing">&#10007; Not Found</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <!-- Summary -->
+        <div class="status-summary">
+            {% if application.verification_status == 'Verified' %}
+            <p class="summary-text success">&#10003; All document checks passed. Your application has been verified
+                successfully.</p>
+            {% elif 'Mismatch' in application.verification_status %}
+            <p class="summary-text warning">&#9888; Some information does not match. Your application has been sent for
+                manual review by an administrator.</p>
+            {% else %}
+            <p class="summary-text info">&#8987; Your documents are being processed. Please check back later.</p>
+            {% endif %}
+        </div>
+
+        <div class="status-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-outline">Back to Home</a>
+            <a href="{{ url_for('apply') }}" class="btn btn-primary">New Application</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleDocSection(header) {
+        const card = header.closest('.doc-analysis-card');
+        card.classList.toggle('collapsed');
+    }
+</script>
+{% endblock %}

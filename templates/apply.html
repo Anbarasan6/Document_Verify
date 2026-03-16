@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+{% block title %}Apply - DocVerify{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="form-header">
+        <h1 class="form-title">College Application Form</h1>
+        <p class="form-subtitle">Fill in your details accurately. All fields are required.</p>
+
+        <!-- Progress Bar -->
+        <div class="form-progress">
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="progress-step active" data-section="personal">
+                    <span class="step-dot"></span>
+                    <span class="step-label">Personal</span>
+                </div>
+                <div class="progress-step" data-section="academic-10th">
+                    <span class="step-dot"></span>
+                    <span class="step-label">10th Details</span>
+                </div>
+                <div class="progress-step" data-section="academic-12th">
+                    <span class="step-dot"></span>
+                    <span class="step-label">12th Details</span>
+                </div>
+                <div class="progress-step" data-section="other">
+                    <span class="step-dot"></span>
+                    <span class="step-label">Other Info</span>
+                </div>
+                <div class="progress-step" data-section="documents">
+                    <span class="step-dot"></span>
+                    <span class="step-label">Documents</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="application-form" id="applicationForm">
+
+        <!-- Section 1: Personal Details -->
+        <div class="form-card" id="section-personal">
+            <div class="card-header">
+                <span class="card-number">01</span>
+                <h2>Personal Information</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" value="{{ form_data.get('full_name', '') }}"
+                        required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="date_of_birth">Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth"
+                        value="{{ form_data.get('date_of_birth', '') }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="{{ form_data.get('email', '') }}" required
+                        placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" value="{{ form_data.get('phone', '') }}" required
+                        placeholder="10-digit phone number" pattern="[0-9]{10}">
+                </div>
+                <div class="form-group">
+                    <label for="aadhaar_number">Aadhaar Number</label>
+                    <input type="text" id="aadhaar_number" name="aadhaar_number"
+                        value="{{ form_data.get('aadhaar_number', '') }}" required placeholder="12-digit Aadhaar number"
+                        pattern="[0-9]{12}" maxlength="12">
+                </div>
+                <div class="form-group full-width">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" required placeholder="Enter your full address"
+                        rows="3">{{ form_data.get('address', '') }}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: 10th Academic Details -->
+        <div class="form-card" id="section-academic-10th">
+            <div class="card-header">
+                <span class="card-number">02</span>
+                <h2>10th Standard Details</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="tenth_register_number">Register Number</label>
+                    <input type="text" id="tenth_register_number" name="tenth_register_number"
+                        value="{{ form_data.get('tenth_register_number', '') }}" required
+                        placeholder="10th register number">
+                </div>
+                <div class="form-group">
+                    <label for="tenth_total_marks">Total Marks Obtained</label>
+                    <input type="number" step="0.01" id="tenth_total_marks" name="tenth_total_marks"
+                        value="{{ form_data.get('tenth_total_marks', '') }}" required placeholder="e.g., 450.00">
+                </div>
+                <div class="form-group">
+                    <label for="tenth_out_of">Out of (Maximum Marks)</label>
+                    <input type="number" step="0.01" id="tenth_out_of" name="tenth_out_of"
+                        value="{{ form_data.get('tenth_out_of', '') }}" required placeholder="e.g., 500.00">
+                </div>
+                <div class="form-group">
+                    <label for="tenth_school_name">School Name</label>
+                    <input type="text" id="tenth_school_name" name="tenth_school_name"
+                        value="{{ form_data.get('tenth_school_name', '') }}" required placeholder="Name of your school">
+                </div>
+                <div class="form-group">
+                    <label for="tenth_year_of_passing">Year of Passing</label>
+                    <input type="text" id="tenth_year_of_passing" name="tenth_year_of_passing"
+                        value="{{ form_data.get('tenth_year_of_passing', '') }}" required placeholder="e.g., 2022"
+                        pattern="[0-9]{4}" maxlength="4">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: 12th Academic Details -->
+        <div class="form-card" id="section-academic-12th">
+            <div class="card-header">
+                <span class="card-number">03</span>
+                <h2>12th Standard Details</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="twelfth_register_number">Register Number</label>
+                    <input type="text" id="twelfth_register_number" name="twelfth_register_number"
+                        value="{{ form_data.get('twelfth_register_number', '') }}" required
+                        placeholder="12th register number">
+                </div>
+                <div class="form-group">
+                    <label for="twelfth_total_marks">Total Marks Obtained (Auto-calculated)</label>
+                    <input type="number" step="0.01" id="twelfth_total_marks" name="twelfth_total_marks"
+                        value="{{ form_data.get('twelfth_total_marks', '0.00') }}" readonly
+                        placeholder="Sum of subjects">
+                </div>
+                <div class="form-group">
+                    <label for="twelfth_out_of">Out of / Maximum Marks (Auto-calculated)</label>
+                    <input type="number" step="0.01" id="twelfth_out_of" name="twelfth_out_of"
+                        value="{{ form_data.get('twelfth_out_of', '0.00') }}" readonly placeholder="Total max marks">
+                </div>
+                <div class="form-group">
+                    <label for="twelfth_school_name">School Name</label>
+                    <input type="text" id="twelfth_school_name" name="twelfth_school_name"
+                        value="{{ form_data.get('twelfth_school_name', '') }}" required
+                        placeholder="Name of your school">
+                </div>
+                <div class="form-group">
+                    <label for="twelfth_year_of_passing">Year of Passing</label>
+                    <input type="text" id="twelfth_year_of_passing" name="twelfth_year_of_passing"
+                        value="{{ form_data.get('twelfth_year_of_passing', '') }}" required placeholder="e.g., 2024"
+                        pattern="[0-9]{4}" maxlength="4">
+                </div>
+            </div>
+
+            <div class="divider"></div>
+            <h3>Subject-wise Marks (12th Standard)</h3>
+            <p class="section-note">Enter each subject name, mark obtained and maximum mark. The total will be
+                calculated automatically.</p>
+
+            <div id="dynamic-subjects-container">
+                <div class="subject-row-header"
+                    style="display: grid; grid-template-columns: 1fr 120px 120px 60px; gap: 1rem; margin-bottom: 0.5rem; font-weight: bold;">
+                    <span>Subject Name</span>
+                    <span>Mark</span>
+                    <span>Out of</span>
+                    <span>Action</span>
+                </div>
+                <div id="subjects-list">
+                    <!-- Default Rows -->
+                    <div class="form-group subject-row"
+                        style="display: grid; grid-template-columns: 1fr 120px 120px 60px; gap: 1rem; margin-bottom: 0.8rem;">
+                        <input type="text" name="subject_name[]" placeholder="e.g., Mathematics" required>
+                        <input type="number" step="0.01" name="subject_mark[]" class="sub-mark" placeholder="0.00"
+                            min="0" required oninput="calculate12thTotals()">
+                        <input type="number" step="0.01" name="subject_max[]" class="sub-max" placeholder="100.00"
+                            min="0" required oninput="calculate12thTotals()">
+                        <button type="button" class="btn-remove" onclick="removeRow(this)"
+                            style="background: #ff4d4d; color: white; border: none; border-radius: 4px; cursor: pointer;">&#10007;</button>
+                    </div>
+                    <div class="form-group subject-row"
+                        style="display: grid; grid-template-columns: 1fr 120px 120px 60px; gap: 1rem; margin-bottom: 0.8rem;">
+                        <input type="text" name="subject_name[]" placeholder="e.g., Physics" required>
+                        <input type="number" step="0.01" name="subject_mark[]" class="sub-mark" placeholder="0.00"
+                            min="0" required oninput="calculate12thTotals()">
+                        <input type="number" step="0.01" name="subject_max[]" class="sub-max" placeholder="100.00"
+                            min="0" required oninput="calculate12thTotals()">
+                        <button type="button" class="btn-remove" onclick="removeRow(this)"
+                            style="background: #ff4d4d; color: white; border: none; border-radius: 4px; cursor: pointer;">&#10007;</button>
+                    </div>
+                </div>
+                <button type="button" id="add-subject-btn" class="btn btn-outline" style="margin-top: 1rem;">+ Add
+                    Subject</button>
+            </div>
+
+            <script>
+                function calculate12thTotals() {
+                    let totalObtained = 0;
+                    let totalMax = 0;
+
+                    const markFields = document.querySelectorAll('.sub-mark');
+                    const maxFields = document.querySelectorAll('.sub-max');
+
+                    markFields.forEach(field => {
+                        totalObtained += parseFloat(field.value) || 0;
+                    });
+
+                    maxFields.forEach(field => {
+                        totalMax += parseFloat(field.value) || 0;
+                    });
+
+                    document.getElementById('twelfth_total_marks').value = totalObtained.toFixed(2);
+                    document.getElementById('twelfth_out_of').value = totalMax.toFixed(2);
+                }
+
+                document.getElementById('add-subject-btn').addEventListener('click', function () {
+                    const list = document.getElementById('subjects-list');
+                    const newRow = document.createElement('div');
+                    newRow.className = 'form-group subject-row';
+                    newRow.style = "display: grid; grid-template-columns: 1fr 120px 120px 60px; gap: 1rem; margin-bottom: 0.8rem;";
+                    newRow.innerHTML = `
+                        <input type="text" name="subject_name[]" placeholder="Subject Name" required>
+                        <input type="number" step="0.01" name="subject_mark[]" class="sub-mark" placeholder="0.00" min="0" required oninput="calculate12thTotals()">
+                        <input type="number" step="0.01" name="subject_max[]" class="sub-max" placeholder="100.00" min="0" required oninput="calculate12thTotals()">
+                        <button type="button" class="btn-remove" onclick="removeRow(this)" style="background: #ff4d4d; color: white; border: none; border-radius: 4px; cursor: pointer;">&#10007;</button>
+                    `;
+                    list.appendChild(newRow);
+                });
+
+                function removeRow(btn) {
+                    const rows = document.querySelectorAll('.subject-row');
+                    if (rows.length > 1) {
+                        btn.closest('.subject-row').remove();
+                        calculate12thTotals();
+                    } else {
+                        alert("At least one subject is required.");
+                    }
+                }
+            </script>
+        </div>
+
+        <!-- Section 4: Other Details -->
+        <div class="form-card" id="section-other">
+            <div class="card-header">
+                <span class="card-number">04</span>
+                <h2>Course &amp; Community Details</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="course_applied">Course Applied For</label>
+                    <select id="course_applied" name="course_applied" required>
+                        <option value="">Select Course</option>
+                        <option value="B.Tech Computer Science" {% if
+                            form_data.get('course_applied')=='B.Tech Computer Science' %}selected{% endif %}>B.Tech
+                            Computer Science</option>
+                        <option value="B.Tech Electronics" {% if form_data.get('course_applied')=='B.Tech Electronics'
+                            %}selected{% endif %}>B.Tech Electronics</option>
+                        <option value="B.Tech Mechanical" {% if form_data.get('course_applied')=='B.Tech Mechanical'
+                            %}selected{% endif %}>B.Tech Mechanical</option>
+                        <option value="B.Tech Civil" {% if form_data.get('course_applied')=='B.Tech Civil' %}selected{%
+                            endif %}>B.Tech Civil</option>
+                        <option value="B.Sc Computer Science" {% if
+                            form_data.get('course_applied')=='B.Sc Computer Science' %}selected{% endif %}>B.Sc Computer
+                            Science</option>
+                        <option value="B.Sc Mathematics" {% if form_data.get('course_applied')=='B.Sc Mathematics'
+                            %}selected{% endif %}>B.Sc Mathematics</option>
+                        <option value="B.Com" {% if form_data.get('course_applied')=='B.Com' %}selected{% endif %}>B.Com
+                        </option>
+                        <option value="BBA" {% if form_data.get('course_applied')=='BBA' %}selected{% endif %}>BBA
+                        </option>
+                        <option value="BCA" {% if form_data.get('course_applied')=='BCA' %}selected{% endif %}>BCA
+                        </option>
+                        <option value="B.A English" {% if form_data.get('course_applied')=='B.A English' %}selected{%
+                            endif %}>B.A English</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="community">Community</label>
+                    <select id="community" name="community" required>
+                        <option value="">Select Community</option>
+                        <option value="OC" {% if form_data.get('community')=='OC' %}selected{% endif %}>OC (General)
+                        </option>
+                        <option value="BC" {% if form_data.get('community')=='BC' %}selected{% endif %}>BC</option>
+                        <option value="BCM" {% if form_data.get('community')=='BCM' %}selected{% endif %}>BCM</option>
+                        <option value="MBC" {% if form_data.get('community')=='MBC' %}selected{% endif %}>MBC</option>
+                        <option value="SC" {% if form_data.get('community')=='SC' %}selected{% endif %}>SC</option>
+                        <option value="ST" {% if form_data.get('community')=='ST' %}selected{% endif %}>ST</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="caste">Caste</label>
+                    <input type="text" id="caste" name="caste" value="{{ form_data.get('caste', '') }}" required
+                        placeholder="Enter your caste">
+                </div>
+                <div class="form-group">
+                    <label for="community_certificate_number">Community Certificate Number</label>
+                    <input type="text" id="community_certificate_number" name="community_certificate_number"
+                        value="{{ form_data.get('community_certificate_number', '') }}" required
+                        placeholder="Certificate number">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Document Uploads -->
+        <div class="form-card" id="section-documents">
+            <div class="card-header">
+                <span class="card-number">05</span>
+                <h2>Upload Documents</h2>
+            </div>
+            <p class="upload-note">Accepted formats: PDF, PNG, JPG (Max 16 MB each)</p>
+            <div class="upload-grid">
+                <div class="upload-box" id="upload-tenth">
+                    <label for="doc_tenth_marksheet">
+                        <div class="upload-icon">&#128196;</div>
+                        <span class="upload-label">10th Marksheet</span>
+                        <span class="upload-status">Click or drag to upload</span>
+                        <input type="file" id="doc_tenth_marksheet" name="doc_tenth_marksheet"
+                            accept=".pdf,.png,.jpg,.jpeg" required>
+                    </label>
+                </div>
+                <div class="upload-box" id="upload-twelfth">
+                    <label for="doc_twelfth_marksheet">
+                        <div class="upload-icon">&#128196;</div>
+                        <span class="upload-label">12th Marksheet</span>
+                        <span class="upload-status">Click or drag to upload</span>
+                        <input type="file" id="doc_twelfth_marksheet" name="doc_twelfth_marksheet"
+                            accept=".pdf,.png,.jpg,.jpeg" required>
+                    </label>
+                </div>
+                <div class="upload-box" id="upload-aadhaar">
+                    <label for="doc_aadhaar_card">
+                        <div class="upload-icon">&#127380;</div>
+                        <span class="upload-label">Aadhaar Card</span>
+                        <span class="upload-status">Click or drag to upload</span>
+                        <input type="file" id="doc_aadhaar_card" name="doc_aadhaar_card" accept=".pdf,.png,.jpg,.jpeg"
+                            required>
+                    </label>
+                </div>
+                <div class="upload-box" id="upload-tc">
+                    <label for="doc_transfer_certificate">
+                        <div class="upload-icon">&#128220;</div>
+                        <span class="upload-label">Transfer Certificate</span>
+                        <span class="upload-status">Click or drag to upload</span>
+                        <input type="file" id="doc_transfer_certificate" name="doc_transfer_certificate"
+                            accept=".pdf,.png,.jpg,.jpeg" required>
+                    </label>
+                </div>
+                <div class="upload-box" id="upload-community">
+                    <label for="doc_community_certificate">
+                        <div class="upload-icon">&#128203;</div>
+                        <span class="upload-label">Community Certificate</span>
+                        <span class="upload-status">Click or drag to upload</span>
+                        <input type="file" id="doc_community_certificate" name="doc_community_certificate"
+                            accept=".pdf,.png,.jpg,.jpeg" required>
+                    </label>
+                </div>
+                <div class="upload-box" id="upload-photo">
+                    <label for="doc_passport_photo">
+                        <div class="upload-icon">&#128247;</div>
+                        <span class="upload-label">Passport Photo</span>
+                        <span class="upload-status">Click or drag to upload</span>
+                        <input type="file" id="doc_passport_photo" name="doc_passport_photo" accept=".png,.jpg,.jpeg"
+                            required>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-submit">
+            <button type="submit" class="btn btn-primary btn-lg btn-submit" id="submitBtn">
+                <span class="btn-text">Submit Application</span>
+                <span class="btn-loader" style="display:none;">
+                    <span class="spinner"></span> Processing...
+                </span>
+            </button>
+        </div>
+    </form>
+</section>
+{% endblock %}

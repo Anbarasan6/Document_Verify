@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}Application #{{ application.id }} - DocVerify Admin{% endblock %}
+
+{% block content %}
+<section class="app-detail-section">
+    <div class="detail-header">
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+        <h1>Application #{{ application.id }}</h1>
+        <div class="detail-status">
+            <span
+                class="status-pill {% if application.verification_status == 'Verified' %}pill-verified{% elif 'Mismatch' in application.verification_status %}pill-mismatch{% elif application.verification_status == 'Rejected' %}pill-rejected{% else %}pill-pending{% endif %}">
+                {{ application.verification_status }}
+            </span>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        <!-- Personal Information -->
+        <div class="detail-card">
+            <h3 class="detail-card-title">Personal Information</h3>
+            <div class="detail-fields">
+                <div class="detail-field">
+                    <span class="field-label">Full Name</span>
+                    <span class="field-value">{{ application.full_name }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Date of Birth</span>
+                    <span class="field-value">{{ application.date_of_birth }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Email</span>
+                    <span class="field-value">{{ application.email }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Phone</span>
+                    <span class="field-value">{{ application.phone }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Aadhaar Number</span>
+                    <span class="field-value">{{ application.aadhaar_number }}</span>
+                </div>
+                <div class="detail-field full-width">
+                    <span class="field-label">Address</span>
+                    <span class="field-value">{{ application.address }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10th Details -->
+        <div class="detail-card">
+            <h3 class="detail-card-title">10th Standard</h3>
+            <div class="detail-fields">
+                <div class="detail-field">
+                    <span class="field-label">Register Number</span>
+                    <span class="field-value">{{ application.tenth_register_number }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Percentage</span>
+                    <span class="field-value">{{ application.tenth_percentage }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">School Name</span>
+                    <span class="field-value">{{ application.tenth_school_name }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Year of Passing</span>
+                    <span class="field-value">{{ application.tenth_year_of_passing }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12th Details -->
+        <div class="detail-card">
+            <h3 class="detail-card-title">12th Standard</h3>
+            <div class="detail-fields">
+                <div class="detail-field">
+                    <span class="field-label">Register Number</span>
+                    <span class="field-value">{{ application.twelfth_register_number }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Percentage</span>
+                    <span class="field-value">{{ application.twelfth_percentage }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">School Name</span>
+                    <span class="field-value">{{ application.twelfth_school_name }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Year of Passing</span>
+                    <span class="field-value">{{ application.twelfth_year_of_passing }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Info -->
+        <div class="detail-card">
+            <h3 class="detail-card-title">Course & Community</h3>
+            <div class="detail-fields">
+                <div class="detail-field">
+                    <span class="field-label">Course Applied</span>
+                    <span class="field-value">{{ application.course_applied }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Community</span>
+                    <span class="field-value">{{ application.community }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Caste</span>
+                    <span class="field-value">{{ application.caste }}</span>
+                </div>
+                <div class="detail-field">
+                    <span class="field-label">Certificate Number</span>
+                    <span class="field-value">{{ application.community_certificate_number }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admission Eligibility & OCR Marks -->
+        <div class="detail-card full-width">
+            <div class="card-split-header">
+                <h3 class="detail-card-title">Admission & OCR Marks</h3>
+                <div class="cutoff-badge">
+                    <span class="badge-label">Calculated Cut-off:</span>
+                    <span class="badge-value">{{ application.calculated_cutoff or '0.00' }}</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin_edit_marks', application_id=application.id) }}"
+                class="marks-edit-form">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Extracted Mark</th>
+                                <th>Confidence</th>
+                                <th>Manual Correction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sm in subject_marks %}
+                            <tr>
+                                <td>{{ sm.subject.title() }}</td>
+                                <td class="mark-val {% if sm.is_manual_edit %}edited-mark{% endif %}">
+                                    {{ sm.mark }}
+                                    {% if sm.is_manual_edit %}<span class="edit-pill">Manually Edited</span>{% endif %}
+                                </td>
+                                <td>
+                                    <div class="conf-bar-wrap">
+                                        <div class="conf-bar" style="width: {{ sm.confidence * 100 }}%;"></div>
+                                        <span class="conf-text">{{ (sm.confidence * 100) | int }}%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="number" name="mark_{{ sm.id }}" value="{{ sm.mark }}" min="0" max="100"
+                                        class="input-mark">
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="form-actions-row">
+                    <button type="submit" class="btn btn-primary btn-sm">Save & Recalculate Cut-off</button>
+                </div>
+            </form>
+
+            <div class="eligibility-status mt-3">
+                <span class="field-label">Eligible Courses:</span>
+                <div class="eligible-tags">
+                    {% if application.eligible_courses %}
+                    {% for course in application.eligible_courses.split(', ') %}
+                    <span class="tag tag-blue">{{ course }}</span>
+                    {% endfor %}
+                    {% else %}
+                    <span class="tag tag-gray">None Identified</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verification Results -->
+    {% if details %}
+    <div class="verification-results-card">
+        <h3 class="detail-card-title">Document Verification Results</h3>
+        <div class="scan-animation">
+            <div class="scan-bar"></div>
+        </div>
+        <div class="verification-table">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Check</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for field, result in details.items() %}
+                    <tr>
+                        <td class="check-name">{{ field.replace('_', ' ').title() }}</td>
+                        <td>
+                            <span
+                                class="status-pill {% if result.status == 'verified' %}pill-verified{% elif result.status == 'mismatch' %}pill-mismatch{% else %}pill-pending{% endif %}">
+                                {% if result.status == 'verified' %}&#10003; Verified{% elif result.status == 'mismatch'
+                                %}&#10007; Mismatch{% else %}&#63; Unverified{% endif %}
+                            </span>
+                        </td>
+                        <td class="check-reason">{{ result.reason }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Admin Actions -->
+    <div class="admin-actions-bar">
+        <form method="POST" action="{{ url_for('admin_reverify', application_id=application.id) }}" class="inline-form">
+            <button type="submit" class="btn btn-outline">&#128259; Re-verify</button>
+        </form>
+        {% if application.verification_status != 'Verified' %}
+        <form method="POST" action="{{ url_for('admin_approve', application_id=application.id) }}" class="inline-form">
+            <button type="submit" class="btn btn-success">&#10003; Approve</button>
+        </form>
+        {% endif %}
+        {% if application.verification_status != 'Rejected' %}
+        <form method="POST" action="{{ url_for('admin_reject', application_id=application.id) }}" class="inline-form">
+            <button type="submit" class="btn btn-danger">&#10007; Reject</button>
+        </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
